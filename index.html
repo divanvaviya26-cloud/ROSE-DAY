@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>Untitled</title>
+    
+
+  </head>
+    
+  <body>
+  <!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Connect the Dots 🌹</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+/* ===== BASE ===== */
+body {
+  margin: 0;
+  background: radial-gradient(circle at top, #ffe9ef, #f7c7d3);
+  font-family: "Helvetica Neue", Arial, sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  overflow: hidden;
+}
+
+/* ===== GAME CARD ===== */
+#game {
+  position: relative;
+  width: 360px;
+  height: 460px;
+  background: linear-gradient(180deg, #ffffff, #fff4f7);
+  border-radius: 22px;
+  box-shadow: 0 30px 80px rgba(0,0,0,0.25);
+  overflow: hidden;
+}
+
+/* ===== FLOWER LAYER ===== */
+#flower-field {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* falling roses */
+.flower {
+  position: absolute;
+  top: -40px;
+  font-size: 22px;
+  opacity: 0.85;
+  animation: fall linear forwards;
+}
+
+/* roses stop & pile */
+.flower.grounded {
+  animation: none;
+  opacity: 0.95;
+}
+
+@keyframes fall {
+  to { transform: translateY(420px); }
+}
+
+/* ===== DOT GAME ===== */
+#hint {
+  position: absolute;
+  top: 14px;
+  width: 100%;
+  text-align: center;
+  font-size: 14px;
+  letter-spacing: 0.5px;
+  color: #b23a5c;
+  z-index: 3;
+}
+
+svg {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+}
+
+.dot-wrapper {
+  position: absolute;
+  text-align: center;
+  transform: translate(-50%, -50%);
+  z-index: 3;
+}
+
+.dot {
+  width: 14px;
+  height: 14px;
+  background: #d94b6a;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: transform 0.3s ease, background 0.3s ease;
+}
+
+.dot.active {
+  background: #b51f45;
+  transform: scale(1.4);
+}
+
+.word {
+  font-size: 11px;
+  margin-top: 5px;
+  color: #444;
+}
+
+/* ===== FINAL MESSAGE ===== */
+#message {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(255,240,245,0.96), rgba(255,220,230,0.98));
+  display: none;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  text-align: center;
+  z-index: 5;
+  animation: fadeIn 2.8s ease forwards;
+}
+
+#message h1 {
+  font-size: 30px;
+  color: #9b1c3b;
+  letter-spacing: 1px;
+  margin-bottom: 12px;
+  animation: glow 3s ease-in-out infinite;
+}
+
+#message p {
+  font-size: 14px;
+  color: #5a2a35;
+  max-width: 260px;
+  line-height: 1.6;
+}
+
+/* subtle glow only */
+@keyframes glow {
+  0%,100% { text-shadow: 0 0 6px rgba(155,28,59,0.25); }
+  50% { text-shadow: 0 0 14px rgba(155,28,59,0.45); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+</style>
+</head>
+
+<body>
+
+<audio id="bgMusic" loop>
+  <source src="https://cdn.pixabay.com/audio/2022/10/30/audio_45c3bcb4d5.mp3">
+</audio>
+
+<div id="game">
+  <div id="flower-field"></div>
+  <div id="hint">Connect the dots</div>
+  <svg width="360" height="460"></svg>
+
+  <!-- ✨ EDIT DOTS ONLY HERE ✨ -->
+
+   <div class="dot-wrapper word-above" style="top:70px; left:60px;">
+  <div class="word">If</div>
+  <div class="dot"></div>
+</div>
+
+
+  <div class="dot-wrapper" style="bottom:285px; left:61px;">
+    <div class="dot"></div>
+    <div class="word">you</div>
+  </div>
+
+  <div class="dot-wrapper" style="bottom:285px; left:120px;">
+    <div class="dot"></div>
+    <div class="word">connect</div>
+  </div>
+
+  <div class="dot-wrapper word-above" style="top:85px; left:160px;">
+  <div class="word">the</div>
+  <div class="dot"></div>
+</div>
+
+   <div class="dot-wrapper" style="bottom:285px; left:197px;">
+    <div class="dot"></div>
+    <div class="word">dots</div>
+  </div>
+
+  <div class="dot-wrapper" style="top:190px; left:160px;">
+    <div class="dot"></div>
+    <div class="word">you</div>
+  </div>
+
+  <div class="dot-wrapper" style="top:235px; left:197px;">
+    <div class="dot"></div>
+    <div class="word">will</div>
+  </div> 
+
+  <div class="dot-wrapper" style="top:190px; left:235px;">
+    <div class="dot"></div>
+    <div class="word">know</div>
+  </div>  
+  
+   <div class="dot-wrapper word-above"  style="top:190px; left:295px;">
+    <div class="dot"></div>
+    <div class="word">how</div>
+  </div> 
+
+  
+  <div class="dot-wrapper" style="bottom:285px; left:295px;">
+    <div class="dot"></div>
+    <div class="word">much</div>
+  </div>  
+   
+   <div class="dot-wrapper" style="bottom:285px; left:235px;">
+    <div class="dot"></div>
+    <div class="word">i</div>
+  </div>  
+  
+   <div class="dot-wrapper" style="top:235px; left:235px;">
+    <div class="dot"></div>
+    <div class="word">Love</div>
+  </div> 
+  
+   <div class="dot-wrapper" style="top:235px; left:295px;">
+    <div class="dot"></div>
+    <div class="word">you</div>
+  </div> 
+
+  <!-- ✨ END DOTS ✨ -->
+
+  <div id="message">
+    <h1>Happy Rose Day</h1>
+    <p>Some feelings are easier to connect than explain.</p>
+  </div>
+</div>
+
+<script>
+const wrappers = document.querySelectorAll(".dot-wrapper");
+const svg = document.querySelector("svg");
+const message = document.getElementById("message");
+const music = document.getElementById("bgMusic");
+const flowerField = document.getElementById("flower-field");
+
+let current = 0;
+let last = null;
+let started = false;
+
+/* 🌹 ROSE RAIN */
+function startRoseRain() {
+  setInterval(() => {
+    const rose = document.createElement("div");
+    rose.className = "flower";
+    rose.textContent = Math.random() > 0.6 ? "🌸" : "🌹";
+    rose.style.left = Math.random() * 100 + "%";
+    rose.style.animationDuration = 6 + Math.random() * 4 + "s";
+
+    rose.addEventListener("animationend", () => {
+      rose.classList.add("grounded");
+      rose.style.top = "400px";
+    });
+
+    flowerField.appendChild(rose);
+  }, 400);
+}
+
+/* 🔴 DOT LOGIC */
+wrappers.forEach((wrap, i) => {
+  const dot = wrap.querySelector(".dot");
+
+  dot.addEventListener("click", () => {
+    if (i !== current) return;
+
+    if (!started) {
+      music.play();
+      started = true;
+    }
+
+    dot.classList.add("active");
+
+    const x = wrap.offsetLeft;
+    const y = wrap.offsetTop;
+
+    if (last) {
+      const line = document.createElementNS("http://www.w3.org/2000/svg","line");
+      line.setAttribute("x1", last.x);
+      line.setAttribute("y1", last.y);
+      line.setAttribute("x2", x);
+      line.setAttribute("y2", y);
+      line.setAttribute("stroke", "#c93a5b");
+      line.setAttribute("stroke-width", "2.5");
+      svg.appendChild(line);
+    }
+
+    last = { x, y };
+    current++;
+
+    if (current === wrappers.length) {
+      setTimeout(() => {
+        message.style.display = "flex";
+        startRoseRain();
+      }, 1800); // slow cinematic reveal
+    }
+  });
+});
+</script>
+
+</body>
+</html>
+    
+  </body>
+  
+</html>
